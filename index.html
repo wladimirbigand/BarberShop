@@ -93,15 +93,42 @@
                 </div>
 
                 <!-- Menu Mobile Bouton -->
-                <button class="md:hidden p-2 text-gray-600" id="mobile-menu-btn">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
+                <button class="md:hidden p-2 text-gray-600 hover:text-brand-dark transition-colors" id="mobile-menu-btn" aria-label="Ouvrir le menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
                 </button>
             </div>
         </div>
     </nav>
 
+    <!-- Menu Mobile Overlay (Nouveau) -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-white transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col pt-6 px-6 md:hidden overflow-y-auto">
+        <div class="flex justify-between items-center mb-12">
+            <div class="flex flex-col items-start justify-center">
+                <span class="text-xl font-bold tracking-tight text-brand-dark">
+                    MS <span class="font-light">BARBERSHOP</span>
+                </span>
+            </div>
+            <button id="close-mobile-menu" class="p-2 text-gray-600 hover:text-brand-dark transition-colors" aria-label="Fermer le menu">
+                <i data-lucide="x" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <div class="flex flex-col space-y-6">
+            <a href="#concept" class="mobile-link text-2xl font-medium text-brand-dark hover:text-brand-accent transition-colors">Le Concept</a>
+            <a href="#services" class="mobile-link text-2xl font-medium text-brand-dark hover:text-brand-accent transition-colors">Services</a>
+            <a href="#contact" class="mobile-link text-2xl font-medium text-brand-dark hover:text-brand-accent transition-colors">Infos Pratiques</a>
+            
+            <div class="pt-8 mt-4 border-t border-gray-100">
+                <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" rel="noopener noreferrer" class="mobile-link w-full inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white transition-all bg-brand-dark rounded-xl hover:bg-gray-800">
+                    Réserver sur Planity
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Header / Hero Section -->
-    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+    <header class="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
                 <div class="max-w-2xl reveal">
@@ -117,27 +144,27 @@
                         Bienvenue chez MS Barbershop. Un espace moderne et épuré dédié à l'élégance des hommes et des enfants. Profitez d'une expertise pointue dans une ambiance détendue.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white transition-all bg-brand-dark rounded-full hover:bg-gray-800 hover:shadow-xl hover:-translate-y-1">
+                        <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white transition-all bg-brand-dark rounded-full hover:bg-gray-800 hover:shadow-xl hover:-translate-y-1 w-full sm:w-auto text-center">
                             Prendre rendez-vous
                         </a>
-                        <a href="#services" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-brand-dark transition-all bg-white border border-gray-200 rounded-full hover:bg-gray-50">
+                        <a href="#services" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-brand-dark transition-all bg-white border border-gray-200 rounded-full hover:bg-gray-50 w-full sm:w-auto text-center">
                             Découvrir nos services
                         </a>
                     </div>
                 </div>
                 
                 <!-- Image d'illustration Hero -->
-                <div class="relative reveal delay-200">
+                <div class="relative reveal delay-200 mt-8 lg:mt-0">
                     <div class="absolute inset-0 bg-gradient-to-tr from-gray-100 to-white rounded-3xl transform rotate-3 scale-105 -z-10"></div>
                     <!-- Image placeholder premium d'un salon moderne (Unsplash) -->
-                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Intérieur MS Barbershop" class="rounded-3xl shadow-2xl object-cover h-[500px] w-full">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Intérieur MS Barbershop" class="rounded-3xl shadow-2xl object-cover h-[350px] sm:h-[450px] lg:h-[500px] w-full">
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Section Concept -->
-    <section id="concept" class="py-24 bg-brand-light">
+    <section id="concept" class="py-16 lg:py-24 bg-brand-light">
         <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="text-center max-w-3xl mx-auto reveal">
                 <h2 class="text-3xl lg:text-4xl font-bold mb-6 tracking-tight">Plus qu'une coupe, <br/>une véritable pause.</h2>
@@ -176,7 +203,7 @@
     </section>
 
     <!-- Section Services & Tarifs -->
-    <section id="services" class="py-24 bg-white">
+    <section id="services" class="py-16 lg:py-24 bg-white">
         <div class="max-w-4xl mx-auto px-6 lg:px-12">
             <div class="text-center mb-16 reveal">
                 <span class="text-sm font-bold tracking-widest uppercase text-gray-400 mb-2 block">Nos Prestations</span>
@@ -250,7 +277,7 @@
     </section>
 
     <!-- Section Info / Contact Minimaliste -->
-    <section id="contact" class="py-24 bg-brand-light relative overflow-hidden">
+    <section id="contact" class="py-16 lg:py-24 bg-brand-light relative overflow-hidden">
         <!-- Cercle décoratif en fond -->
         <div class="absolute -top-40 -right-40 w-96 h-96 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
         
@@ -261,7 +288,7 @@
                     <p class="text-gray-400 mb-8 text-lg">
                         Gagnez du temps en réservant votre créneau directement en ligne. Simple, rapide et disponible 24h/24.
                     </p>
-                    <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-brand-dark bg-white font-bold rounded-full hover:bg-gray-100 hover:scale-105 transition-transform duration-300">
+                    <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-brand-dark bg-white font-bold rounded-full hover:bg-gray-100 hover:scale-105 transition-transform duration-300 w-full sm:w-auto text-center">
                         Réserver mon créneau
                     </a>
                 </div>
@@ -365,10 +392,26 @@
         updateOpenStatus();
         setInterval(updateOpenStatus, 60000);
 
-        // Menu Mobile Toggle (Simplifié pour la démo)
-        const btn = document.getElementById('mobile-menu-btn');
-        btn.addEventListener('click', () => {
-            alert('Pour le menu mobile, un panneau latéral s\'ouvrirait ici dans la version finale.');
+        // Menu Mobile Toggle (Fonctionnel)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            // Basculer la classe pour afficher/masquer (translate-x-full = caché à droite, translate-x-0 = visible)
+            mobileMenu.classList.toggle('translate-x-full');
+            mobileMenu.classList.toggle('translate-x-0');
+            // Empêcher le défilement de la page en arrière-plan quand le menu est ouvert
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Fermer le menu si on clique sur un lien à l'intérieur
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
         });
     </script>
 </body>
