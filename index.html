@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Barbershop | Gentlemen & Kids</title>
+    <!-- Tailwind CSS pour le style moderne et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans pour un look ultra-moderne et clean -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons pour des icônes épurées -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', // Slate 900
+                            light: '#f8fafc', // Slate 50
+                            accent: '#3b82f6', // Subtle Blue accent
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animations d'apparition douces */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Effet de verre pour la navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Ligne décorative discrète rappelant le barber pole */
+        .barber-line {
+            height: 3px;
+            background: linear-gradient(90deg, #ef4444 0%, #ef4444 33%, #ffffff 33%, #ffffff 66%, #3b82f6 66%, #3b82f6 100%);
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark antialiased font-sans selection:bg-brand-dark selection:text-white">
+
+    <!-- Ligne décorative (clin d'oeil au Barber Pole) -->
+    <div class="barber-line w-full fixed top-0 z-[60]"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-[3px] z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex flex-col items-start justify-center group">
+                    <span class="text-2xl font-bold tracking-tight text-brand-dark group-hover:text-gray-600 transition-colors">
+                        MS <span class="font-light">BARBERSHOP</span>
+                    </span>
+                    <span class="text-[0.65rem] tracking-[0.2em] uppercase text-gray-500">Gentlemen & Kids</span>
+                </a>
+
+                <!-- Liens Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#concept" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition-colors">Le Concept</a>
+                    <a href="#services" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition-colors">Services</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-brand-dark transition-colors">Infos Pratiques</a>
+                </div>
+
+                <!-- CTA Réservation -->
+                <div class="hidden md:block">
+                    <!-- REMPLACER LE HREF PAR LE VRAI LIEN PLANITY -->
+                    <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white transition-all bg-brand-dark rounded-full hover:bg-gray-800 hover:shadow-lg hover:shadow-gray-300 hover:-translate-y-0.5">
+                        Réserver sur Planity
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Menu Mobile Bouton -->
+                <button class="md:hidden p-2 text-gray-600" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div class="max-w-2xl reveal">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 mb-6">
+                        <span id="status-indicator" class="w-2 h-2 rounded-full bg-gray-300"></span>
+                        <span id="status-text" class="text-xs font-semibold uppercase tracking-wider text-gray-600">Vérification...</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-bold tracking-tighter leading-[1.1] mb-6">
+                        L'art du soin<br/>
+                        <span class="text-gray-400 font-light">au masculin.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        Bienvenue chez MS Barbershop. Un espace moderne et épuré dédié à l'élégance des hommes et des enfants. Profitez d'une expertise pointue dans une ambiance détendue.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white transition-all bg-brand-dark rounded-full hover:bg-gray-800 hover:shadow-xl hover:-translate-y-1">
+                            Prendre rendez-vous
+                        </a>
+                        <a href="#services" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-brand-dark transition-all bg-white border border-gray-200 rounded-full hover:bg-gray-50">
+                            Découvrir nos services
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Image d'illustration Hero -->
+                <div class="relative reveal delay-200">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-gray-100 to-white rounded-3xl transform rotate-3 scale-105 -z-10"></div>
+                    <!-- Image placeholder premium d'un salon moderne (Unsplash) -->
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Intérieur MS Barbershop" class="rounded-3xl shadow-2xl object-cover h-[500px] w-full">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Concept -->
+    <section id="concept" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6 tracking-tight">Plus qu'une coupe, <br/>une véritable pause.</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Nous avons repensé l'expérience du barbier traditionnel pour vous offrir un moment de pure détente dans un cadre contemporain et minimaliste. Que ce soit pour une coupe classique, un fondu millimétré ou un entretien de barbe complet, notre équipe maîtrise l'art de sublimer votre style.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50 reveal">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-6 text-brand-dark">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Expertise & Précision</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Des techniques modernes et un savoir-faire traditionnel pour un résultat toujours impeccable, adapté à votre morphologie.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50 reveal delay-100">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-6 text-brand-dark">
+                        <i data-lucide="spray-can" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Produits Premium</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Nous sélectionnons rigoureusement nos produits de soin pour respecter votre peau et vos cheveux au quotidien.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50 reveal delay-200">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-6 text-brand-dark">
+                        <i data-lucide="smile" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Espace Kids</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Parce que le style n'a pas d'âge, nous accueillons les enfants avec douceur et patience pour leur garantir une belle coupe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services & Tarifs -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="text-sm font-bold tracking-widest uppercase text-gray-400 mb-2 block">Nos Prestations</span>
+                <h2 class="text-3xl lg:text-4xl font-bold tracking-tight">Carte des services</h2>
+            </div>
+
+            <div class="space-y-4 reveal delay-100">
+                <!-- Service Item -->
+                <div class="group flex flex-col sm:flex-row justify-between items-start sm:items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
+                    <div>
+                        <h4 class="text-lg font-bold group-hover:text-brand-accent transition-colors">Coupe + Coiffage</h4>
+                        <p class="text-sm text-gray-500 mt-1">Shampoing en option (+3€), coupe aux ciseaux ou tondeuse, coiffage.</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 sm:text-right flex items-center gap-4">
+                        <span class="text-xl font-medium">16 €</span>
+                    </div>
+                </div>
+
+                <!-- Service Item -->
+                <div class="group flex flex-col sm:flex-row justify-between items-start sm:items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
+                    <div>
+                        <h4 class="text-lg font-bold group-hover:text-brand-accent transition-colors">Coupe Coiffage + Taille Barbe</h4>
+                        <p class="text-sm text-gray-500 mt-1">La formule classique pour un entretien complet.</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 sm:text-right flex items-center gap-4">
+                        <span class="text-xl font-medium">22 €</span>
+                    </div>
+                </div>
+
+                <!-- Service Item -->
+                <div class="group flex flex-col sm:flex-row justify-between items-start sm:items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
+                    <div>
+                        <h4 class="text-lg font-bold group-hover:text-brand-accent transition-colors">Rasage à l'Ancienne</h4>
+                        <p class="text-sm text-gray-500 mt-1">Rasage traditionnel + Serviette chaude.</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 sm:text-right flex items-center gap-4">
+                        <span class="text-xl font-medium">13 €</span>
+                    </div>
+                </div>
+
+                <!-- Service Item -->
+                <div class="group flex flex-col sm:flex-row justify-between items-start sm:items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
+                    <div>
+                        <h4 class="text-lg font-bold group-hover:text-brand-accent transition-colors">Coupe Enfant (-12 ans)</h4>
+                        <p class="text-sm text-gray-500 mt-1">Une coupe adaptée dans une ambiance détendue.</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 sm:text-right flex items-center gap-4">
+                        <span class="text-xl font-medium">13 €</span>
+                    </div>
+                </div>
+
+                <!-- Service Item -->
+                <div class="group flex flex-col sm:flex-row justify-between items-start sm:items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
+                    <div>
+                        <h4 class="text-lg font-bold group-hover:text-brand-accent transition-colors">Soin Premium</h4>
+                        <p class="text-sm text-gray-500 mt-1">Black Mask + Gommage + Vapeur + Serviette Chaude + Huile de Barber.</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 sm:text-right flex items-center gap-4">
+                        <span class="text-xl font-medium">45 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center reveal delay-200">
+                <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center text-brand-dark font-semibold hover:text-gray-600 transition-colors">
+                    Voir tous les tarifs sur Planity
+                    <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Info / Contact Minimaliste -->
+    <section id="contact" class="py-24 bg-brand-light relative overflow-hidden">
+        <!-- Cercle décoratif en fond -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="bg-brand-dark rounded-3xl p-10 lg:p-16 text-white shadow-2xl reveal flex flex-col lg:flex-row justify-between items-center gap-12">
+                <div class="max-w-xl">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6">Prêt à rafraîchir <br/><span class="text-gray-400 font-light">votre style ?</span></h2>
+                    <p class="text-gray-400 mb-8 text-lg">
+                        Gagnez du temps en réservant votre créneau directement en ligne. Simple, rapide et disponible 24h/24.
+                    </p>
+                    <a href="https://www.planity.com/ms-barbershop-47000-agen" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-brand-dark bg-white font-bold rounded-full hover:bg-gray-100 hover:scale-105 transition-transform duration-300">
+                        Réserver mon créneau
+                    </a>
+                </div>
+                
+                <div class="w-full lg:w-auto bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <h3 class="text-xl font-semibold mb-6">Informations Pratiques</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-4 text-gray-400 shrink-0 mt-0.5"></i>
+                            <span class="text-sm text-gray-300">118 Avenue Jean Jaurès<br>47000 Agen</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mouse-pointer-click" class="w-5 h-5 mr-4 text-gray-400 shrink-0"></i>
+                            <span class="text-sm text-gray-300">Réservation 100% en ligne via Planity</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="clock" class="w-5 h-5 mr-4 text-gray-400 shrink-0 mt-0.5"></i>
+                            <div class="text-sm text-gray-300">
+                                <p>Lun : 14h00 - 19h00</p>
+                                <p>Mar - Jeu : 09h30 - 19h00</p>
+                                <p>Ven : 09h30 - 19h30</p>
+                                <p>Sam : 09h30 - 19h00</p>
+                                <p class="text-gray-500">Dimanche : Fermé</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Minimal -->
+    <footer class="bg-white py-12 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-brand-dark text-lg">MS</span>
+                <span class="font-light">BARBERSHOP</span>
+                <span>&copy; 2024</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-brand-dark transition-colors">Mentions légales</a>
+                <a href="#" class="hover:text-brand-dark transition-colors">Politique de confidentialité</a>
+                <a href="#" class="hover:text-brand-dark transition-colors">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts pour l'interactivité -->
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        // Logique d'apparition au scroll (Reveal Animation)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // Distance avant déclenchement
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Déclencher une fois au chargement
+        reveal();
+
+        // Gestion du statut d'ouverture dynamique selon les horaires
+        function updateOpenStatus() {
+            const now = new Date();
+            const currentDay = now.getDay(); // 0 = Dimanche, 1 = Lundi, etc.
+            const timeDecimal = now.getHours() + (now.getMinutes() / 60);
+
+            let isOpen = false;
+
+            // Horaires MS Barbershop Agen
+            if (currentDay === 1) { // Lundi
+                isOpen = timeDecimal >= 14 && timeDecimal < 19;
+            } else if (currentDay >= 2 && currentDay <= 4) { // Mar - Jeu
+                isOpen = timeDecimal >= 9.5 && timeDecimal < 19;
+            } else if (currentDay === 5) { // Vendredi
+                isOpen = timeDecimal >= 9.5 && timeDecimal < 19.5;
+            } else if (currentDay === 6) { // Samedi
+                isOpen = timeDecimal >= 9.5 && timeDecimal < 19;
+            } // Dimanche (0) reste "false" par défaut
+
+            const indicator = document.getElementById('status-indicator');
+            const text = document.getElementById('status-text');
+
+            if (isOpen) {
+                indicator.className = 'w-2 h-2 rounded-full bg-green-500 animate-pulse';
+                text.textContent = 'Ouvert actuellement';
+            } else {
+                indicator.className = 'w-2 h-2 rounded-full bg-red-500';
+                text.textContent = 'Fermé actuellement';
+            }
+        }
+        
+        // Exécuter immédiatement et rafraîchir toutes les minutes
+        updateOpenStatus();
+        setInterval(updateOpenStatus, 60000);
+
+        // Menu Mobile Toggle (Simplifié pour la démo)
+        const btn = document.getElementById('mobile-menu-btn');
+        btn.addEventListener('click', () => {
+            alert('Pour le menu mobile, un panneau latéral s\'ouvrirait ici dans la version finale.');
+        });
+    </script>
+</body>
+</html>
